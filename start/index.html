@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Start Here | Machine Learning Basics</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="/">
+            <span class="brand-mark">ML</span>
+            <span class="brand-copy">
+              <strong>Machine Learning Basics</strong>
+              <span>Visual. Intuitive. Practical.</span>
+            </span>
+          </a>
+          <nav class="nav-links" aria-label="Main">
+            <a href="/" data-nav>Home</a>
+            <a href="/start/" data-nav>Start Here</a>
+            <a href="/modules/" data-nav>Modules</a>
+            <a href="/visual-map/" data-nav>Visual Map</a>
+            <a href="/practice/" data-nav>Practice</a>
+            <a href="/glossary/" data-nav>Glossary</a>
+            <a href="/projects/" data-nav>Projects</a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <section class="page-hero">
+          <div class="container page-hero-grid">
+            <div>
+              <div class="eyebrow">Start Here</div>
+              <h1>You do not need strong math to begin.</h1>
+              <p class="muted">
+                This course is built for learners who feel overwhelmed by formulas. Your first job is not to
+                memorize equations. It is to learn what kind of problem each model solves, what the data looks
+                like, and how the model behaves.
+              </p>
+            </div>
+            <div class="panel">
+              <div class="chip-row">
+                <span class="chip">Rows = examples</span>
+                <span class="chip">Columns = features</span>
+                <span class="chip">Target = what you want to predict</span>
+              </div>
+              <div class="note">
+                If a page feels hard, slow down and focus on the picture and example first. The formula is there
+                to name the behavior, not to replace the intuition.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container two-column">
+            <div class="panel">
+              <div class="kicker">How To Use This Course</div>
+              <ul class="check-list">
+                <li>Read the “why this matters” box before anything else.</li>
+                <li>Play with the visual demo before reading the formal explanation.</li>
+                <li>Say the idea in your own words after the worked example.</li>
+                <li>Use the recap and glossary when a term starts to feel slippery.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <div class="kicker">The Three Core ML Problem Shapes</div>
+              <ul class="lesson-list">
+                <li><strong>Predict a number:</strong> house price, delivery time, sales amount</li>
+                <li><strong>Predict a label:</strong> churn / not churn, fraud / not fraud, spam / not spam</li>
+                <li><strong>Group similar items:</strong> customer segments, merchant types, product clusters</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <div class="kicker">Core Mental Model</div>
+                <h2>Most ML starts with a table.</h2>
+              </div>
+            </div>
+            <div class="card-grid">
+              <div class="lesson-card">
+                <h3>Rows</h3>
+                <p class="muted">Each row is one example: one customer, one house, one transaction, one email.</p>
+              </div>
+              <div class="lesson-card">
+                <h3>Features</h3>
+                <p class="muted">These are the input columns the model uses to make a prediction.</p>
+              </div>
+              <div class="lesson-card">
+                <h3>Target</h3>
+                <p class="muted">This is the outcome you want to predict: price, churn, fraud, approval, or cluster label.</p>
+              </div>
+            </div>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Monthly Spend</th>
+                  <th>Tenure</th>
+                  <th>Tickets</th>
+                  <th>Churned?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1001</td>
+                  <td>$72</td>
+                  <td>14 months</td>
+                  <td>1</td>
+                  <td>No</td>
+                </tr>
+                <tr>
+                  <td>1002</td>
+                  <td>$24</td>
+                  <td>2 months</td>
+                  <td>4</td>
+                  <td>Yes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container panel">
+            <div class="kicker">Recommended First Path</div>
+            <h2>Take these lessons first for the strongest beginner payoff.</h2>
+            <ul class="lesson-list">
+              <li><a href="/modules/module-1-inference/confidence-intervals/">Confidence intervals</a></li>
+              <li><a href="/modules/module-2-linear-regression/best-fit-line/">Best-fit line intuition</a></li>
+              <li><a href="/modules/module-3-logistic-regression/decision-threshold/">Decision thresholds</a></li>
+              <li><a href="/modules/module-4-trees-clustering/tree-split-selection/">Tree split selection</a></li>
+              <li><a href="/modules/module-5-ensembles/random-forest-intuition/">Random forest intuition</a></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div class="footer-card panel">
+            <h3>Keep moving even when it feels messy.</h3>
+            <p class="muted">Confusion is part of the path, not proof that you are bad at this.</p>
+          </div>
+          <div class="footer-card panel">
+            <div class="footer-links">
+              <a href="/visual-map/">Visual Map</a>
+              <a href="/glossary/">Glossary</a>
+              <a href="/practice/">Practice Hub</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual Map | Machine Learning Basics</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="/">
+            <span class="brand-mark">ML</span>
+            <span class="brand-copy">
+              <strong>Machine Learning Basics</strong>
+              <span>Visual. Intuitive. Practical.</span>
+            </span>
+          </a>
+          <nav class="nav-links" aria-label="Main">
+            <a href="/" data-nav>Home</a>
+            <a href="/start/" data-nav>Start Here</a>
+            <a href="/modules/" data-nav>Modules</a>
+            <a href="/visual-map/" data-nav>Visual Map</a>
+            <a href="/practice/" data-nav>Practice</a>
+            <a href="/glossary/" data-nav>Glossary</a>
+            <a href="/projects/" data-nav>Projects</a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="eyebrow">Visual ML Map</div>
+            <h1>Start with the problem shape, then choose the model family.</h1>
+            <p class="muted">This map helps beginners answer the most important question first: what kind of problem am I solving?</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container visual-map">
+            <div class="map-node">
+              <div class="chip is-module-2">Predict a number</div>
+              <h3>Regression</h3>
+              <p class="muted">Output is numeric: price, demand, duration, amount, risk score.</p>
+              <ul class="topic-list">
+                <li>Start with linear regression</li>
+                <li>Inspect residuals and error</li>
+                <li>Upgrade later to tree ensembles</li>
+              </ul>
+            </div>
+            <div class="map-node">
+              <div class="chip is-module-3">Predict a label</div>
+              <h3>Classification</h3>
+              <p class="muted">Output is a category or a probability that becomes a decision.</p>
+              <ul class="topic-list">
+                <li>Start with logistic regression</li>
+                <li>Learn thresholds and confusion matrix trade-offs</li>
+                <li>Compare with trees and random forests</li>
+              </ul>
+            </div>
+            <div class="map-node">
+              <div class="chip is-module-4">Group similar items</div>
+              <h3>Clustering</h3>
+              <p class="muted">No labels. You want structure or segments hidden in the data.</p>
+              <ul class="topic-list">
+                <li>Start with K-means</li>
+                <li>Reason about centroids and distance</li>
+                <li>Interpret clusters carefully</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container card-grid">
+            <div class="curriculum-card">
+              <div class="chip is-module-1">Evidence Layer</div>
+              <h3>Inference and A/B Testing</h3>
+              <p class="muted">Before trusting a result, learn how samples vary and how false alarms happen.</p>
+            </div>
+            <div class="curriculum-card">
+              <div class="chip is-module-4">Rule-Based Models</div>
+              <h3>Decision Trees</h3>
+              <p class="muted">Great for explaining decisions and learning how models split the feature space.</p>
+            </div>
+            <div class="curriculum-card">
+              <div class="chip is-module-5">Production Strength</div>
+              <h3>Ensembles</h3>
+              <p class="muted">Common for strong tabular performance when you want better generalization than one model gives.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div class="footer-card panel">
+            <h3>Still unsure where to begin?</h3>
+            <p class="muted">Take the Start Here path, then go to Module 1 and Module 2.</p>
+          </div>
+          <div class="footer-card panel">
+            <div class="footer-links">
+              <a href="/start/">Start Here</a>
+              <a href="/modules/">Modules</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K-means Intuition | Machine Learning Basics</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">ML</span><span class="brand-copy"><strong>Machine Learning Basics</strong><span>Visual. Intuitive. Practical.</span></span></a><nav class="nav-links" aria-label="Main"><a href="/" data-nav>Home</a><a href="/start/" data-nav>Start Here</a><a href="/modules/" data-nav>Modules</a><a href="/visual-map/" data-nav>Visual Map</a><a href="/practice/" data-nav>Practice</a><a href="/glossary/" data-nav>Glossary</a><a href="/projects/" data-nav>Projects</a></nav></div></header>
+      <main class="section">
+        <div class="container lesson-layout">
+          <aside class="lesson-sidebar panel">
+            <span class="meta-pill accent-module-4">Module 4</span>
+            <h3>K-means Intuition</h3>
+            <p class="muted">Objective: understand clustering as grouping similar points around centroids.</p>
+          </aside>
+          <div class="lesson-main">
+            <section class="lesson-header lesson-card">
+              <div class="chip-row"><span class="chip is-module-4">Clustering</span><span class="chip">9 min</span><span class="chip">Unsupervised</span></div>
+              <h1>K-means groups points by pulling them toward shared centers.</h1>
+              <p>Unlike classification, clustering has no labels. The model looks only at the feature space and asks which points seem close enough to belong together.</p>
+            </section>
+            <section class="lesson-section demo-card" data-demo="kmeans">
+              <div class="small-label">Visual demo</div>
+              <h3>Change K and see how the segments redraw themselves.</h3>
+              <div class="demo-grid">
+                <div class="demo-stage"></div>
+                <div class="demo-controls">
+                  <div class="control-group">
+                    <label for="cluster-count">Number of clusters (K)</label>
+                    <input id="cluster-count" type="range" min="2" max="4" step="1" value="3" />
+                    <p class="reading">Current K: <strong data-k-value>3</strong></p>
+                    <p class="reading" data-k-summary></p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="lesson-section">
+              <div class="small-label">Common beginner pitfall</div>
+              <div class="mistake-box">Clusters are not guaranteed to be meaningful customer personas. They are geometric groupings first, interpretations second.</div>
+            </section>
+            <section class="lesson-section">
+              <div class="small-label">Next lesson</div>
+              <a class="button-secondary" href="/modules/module-4-trees-clustering/">Back to Module 4</a>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="footer"><div class="container footer-grid"><div class="footer-card panel"><h3>Recap</h3><p class="muted">K-means is a grouping tool, not a label-prediction tool.</p></div><div class="footer-card panel"><div class="footer-links"><a href="/visual-map/">Visual Map</a><a href="/practice/">Practice</a></div></div></div></footer>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/demos.js" defer></script>
+  </body>
+</html>

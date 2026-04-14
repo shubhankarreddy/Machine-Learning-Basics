@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decision Threshold | Machine Learning Basics</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">ML</span><span class="brand-copy"><strong>Machine Learning Basics</strong><span>Visual. Intuitive. Practical.</span></span></a><nav class="nav-links" aria-label="Main"><a href="/" data-nav>Home</a><a href="/start/" data-nav>Start Here</a><a href="/modules/" data-nav>Modules</a><a href="/visual-map/" data-nav>Visual Map</a><a href="/practice/" data-nav>Practice</a><a href="/glossary/" data-nav>Glossary</a><a href="/projects/" data-nav>Projects</a></nav></div></header>
+      <main class="section">
+        <div class="container lesson-layout">
+          <aside class="lesson-sidebar panel">
+            <span class="meta-pill accent-module-3">Module 3</span>
+            <h3>Decision Threshold</h3>
+            <p class="muted">Objective: understand how a probability becomes a business decision.</p>
+            <ul class="outline-list">
+              <li>Why this matters</li>
+              <li>Intuition</li>
+              <li>Visual demo</li>
+              <li>Worked example</li>
+              <li>Metrics trade-off</li>
+              <li>Mistakes</li>
+            </ul>
+          </aside>
+
+          <div class="lesson-main">
+            <section class="lesson-header lesson-card">
+              <div class="chip-row"><span class="chip is-module-3">Classification</span><span class="chip">12 min</span><span class="chip">Probability</span></div>
+              <h1>The model gives you a probability. You choose the cutoff.</h1>
+              <p>Logistic regression often outputs a score like 0.78 or 0.23. A threshold turns that score into an action such as “alert” or “do not alert.”</p>
+              <div class="note">The threshold is a business choice as much as a model choice. A fraud team and a marketing team may use very different cutoffs.</div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Why this matters</div>
+              <h3>Thresholds control precision and recall.</h3>
+              <p>Raising the threshold makes positive alerts rarer and often more precise. Lowering it catches more positives but increases false alarms.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Intuition first</div>
+              <h3>Think of the threshold like a strictness dial.</h3>
+              <p>A very strict teacher marks only the most certain cases as positive. A more lenient teacher marks more cases positive, but accepts more mistakes.</p>
+            </section>
+
+            <section class="lesson-section demo-card" data-demo="threshold">
+              <div class="small-label">Visual demo</div>
+              <h3>Move the threshold and watch the confusion matrix behavior change.</h3>
+              <div class="demo-grid">
+                <div class="demo-stage"></div>
+                <div class="demo-controls">
+                  <div class="control-group">
+                    <label for="threshold">Decision threshold</label>
+                    <input id="threshold" type="range" min="20" max="90" step="1" value="50" />
+                    <p class="reading">Current threshold: <strong data-threshold-value>0.50</strong></p>
+                  </div>
+                  <div class="metric-strip">
+                    <div class="metric-card"><span>Accuracy</span><strong data-accuracy>0%</strong></div>
+                    <div class="metric-card"><span>Precision</span><strong data-precision>0%</strong></div>
+                    <div class="metric-card"><span>Recall</span><strong data-recall>0%</strong></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Worked example</div>
+              <h3>Example: spam detection</h3>
+              <p>If an email model gives a spam probability of 0.61, a threshold of 0.50 marks it as spam, while a threshold of 0.80 does not. Which threshold is better depends on how expensive false positives are.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Core concept</div>
+              <h3>Thresholds shape trade-offs</h3>
+              <p>There is no universal best threshold. Fraud detection often tolerates more false alarms to catch more fraud. Marketing churn outreach may prefer fewer false positives to reduce cost.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">ML connection</div>
+              <h3>Real workflows that depend on threshold choice</h3>
+              <ul class="recap-list">
+                <li>Churn alert systems</li>
+                <li>Fraud screening queues</li>
+                <li>Lead scoring for sales outreach</li>
+              </ul>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Common mistakes</div>
+              <div class="mistake-box">Assuming 0.50 is always the right threshold. It is only a default, not a law.</div>
+              <div class="mistake-box">Optimizing accuracy alone on rare-event problems can hide poor recall on the class you care about.</div>
+            </section>
+
+            <section class="lesson-section quiz-card" data-quiz data-answer="a">
+              <div class="small-label">Quick check</div>
+              <h3>What often happens when you raise the threshold?</h3>
+              <div class="quiz-options">
+                <button data-choice="a" data-feedback="Right. You usually predict fewer positives, which often raises precision and lowers recall.">You predict fewer positives, often increasing precision and lowering recall.</button>
+                <button data-choice="b" data-feedback="That is usually the opposite direction.">You predict more positives and usually raise recall.</button>
+                <button data-choice="c" data-feedback="Threshold changes can absolutely change classification metrics.">Nothing important changes if the probabilities stay the same.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Next lesson</div>
+              <h3>Next: precision, recall, and F1 in more detail</h3>
+              <p>Now that the threshold dial makes sense, the next step is understanding how each metric reacts to that dial.</p>
+              <a class="button-secondary" href="/modules/module-3-logistic-regression/">Back to Module 3</a>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="footer"><div class="container footer-grid"><div class="footer-card panel"><h3>Recap</h3><p class="muted">Classification models do not end at probabilities. Real systems need a threshold that matches the business cost of errors.</p></div><div class="footer-card panel"><div class="footer-links"><a href="/modules/module-3-logistic-regression/">Module 3 hub</a><a href="/practice/">Practice Hub</a></div></div></div></footer>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/demos.js" defer></script>
+  </body>
+</html>

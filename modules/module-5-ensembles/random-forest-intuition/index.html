@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Forest Intuition | Machine Learning Basics</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">ML</span><span class="brand-copy"><strong>Machine Learning Basics</strong><span>Visual. Intuitive. Practical.</span></span></a><nav class="nav-links" aria-label="Main"><a href="/" data-nav>Home</a><a href="/start/" data-nav>Start Here</a><a href="/modules/" data-nav>Modules</a><a href="/visual-map/" data-nav>Visual Map</a><a href="/practice/" data-nav>Practice</a><a href="/glossary/" data-nav>Glossary</a><a href="/projects/" data-nav>Projects</a></nav></div></header>
+      <main class="section">
+        <div class="container lesson-layout">
+          <aside class="lesson-sidebar panel">
+            <span class="meta-pill accent-module-5">Module 5</span>
+            <h3>Random Forest Intuition</h3>
+            <p class="muted">Objective: understand why many diverse trees can generalize better than one deep tree.</p>
+          </aside>
+
+          <div class="lesson-main">
+            <section class="lesson-header lesson-card">
+              <div class="chip-row"><span class="chip is-module-5">Ensembles</span><span class="chip">11 min</span><span class="chip">Tabular ML</span></div>
+              <h1>Many imperfect trees can make a more stable decision together.</h1>
+              <p>A random forest builds many trees on slightly different views of the data, then combines their predictions. This often reduces the fragility of trusting one tree too much.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Intuition first</div>
+              <h3>Think of a panel vote, not one loud judge.</h3>
+              <p>One tree may overreact to quirks in the training data. A forest averages over many trees, which often improves stability and generalization.</p>
+            </section>
+
+            <section class="lesson-section demo-card" data-demo="forest">
+              <div class="small-label">Visual demo</div>
+              <h3>Add more trees and watch the vote stabilize.</h3>
+              <div class="demo-grid">
+                <div class="demo-stage"></div>
+                <div class="demo-controls">
+                  <div class="control-group">
+                    <label for="trees">Number of trees</label>
+                    <input id="trees" type="range" min="3" max="10" step="1" value="5" />
+                    <p class="reading">Trees in the forest: <strong data-tree-count>5</strong></p>
+                    <p class="reading">Approximate vote agreement: <strong data-agreement>0%</strong></p>
+                  </div>
+                  <div class="control-group">
+                    <p class="reading">Each tree sees a slightly different sample and subset of features, so the forest reduces dependence on any one unstable split path.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Worked example</div>
+              <h3>Example: churn prediction</h3>
+              <p>A single deep churn tree may latch onto odd patterns from a few customers. A random forest smooths that behavior by letting many trees vote on whether a customer is likely to churn.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Core concept</div>
+              <h3>Why forests often work well</h3>
+              <ul class="recap-list">
+                <li>Bagging gives each tree a different bootstrap sample.</li>
+                <li>Feature randomness makes trees less similar to each other.</li>
+                <li>Voting or averaging reduces variance compared with one tree.</li>
+              </ul>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Common mistakes</div>
+              <div class="mistake-box">A random forest is not one giant tree. It is many trees trained separately, then combined.</div>
+              <div class="mistake-box">Better performance often comes with less interpretability than one shallow tree.</div>
+            </section>
+
+            <section class="lesson-section quiz-card" data-quiz data-answer="b">
+              <div class="small-label">Quick check</div>
+              <h3>Why can a random forest outperform one tree?</h3>
+              <div class="quiz-options">
+                <button data-choice="a" data-feedback="Forests do not work because they are bigger in a raw sense.">Because one giant structure is always more accurate than many small ones.</button>
+                <button data-choice="b" data-feedback="Exactly. Combining many varied trees often reduces variance and makes predictions more stable.">Because many varied trees can reduce instability from one overfit tree.</button>
+                <button data-choice="c" data-feedback="Randomness usually helps by reducing correlation, not by making trees identical.">Because every tree becomes identical after enough training.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Next lesson</div>
+              <h3>Next: boosting intuition</h3>
+              <p>Random forests vote in parallel. Boosting improves sequentially by focusing on earlier mistakes.</p>
+              <a class="button-secondary" href="/modules/module-5-ensembles/">Back to Module 5</a>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="footer"><div class="container footer-grid"><div class="footer-card panel"><h3>Recap</h3><p class="muted">Random forests are variance reducers: they make model behavior less fragile by combining many different trees.</p></div><div class="footer-card panel"><div class="footer-links"><a href="/modules/module-5-ensembles/">Module 5 hub</a><a href="/projects/">Projects</a></div></div></div></footer>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/demos.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Best-Fit Line | Machine Learning Basics</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">ML</span><span class="brand-copy"><strong>Machine Learning Basics</strong><span>Visual. Intuitive. Practical.</span></span></a><nav class="nav-links" aria-label="Main"><a href="/" data-nav>Home</a><a href="/start/" data-nav>Start Here</a><a href="/modules/" data-nav>Modules</a><a href="/visual-map/" data-nav>Visual Map</a><a href="/practice/" data-nav>Practice</a><a href="/glossary/" data-nav>Glossary</a><a href="/projects/" data-nav>Projects</a></nav></div></header>
+      <main class="section">
+        <div class="container lesson-layout">
+          <aside class="lesson-sidebar panel">
+            <span class="meta-pill accent-module-2">Module 2</span>
+            <h3>Best-Fit Line</h3>
+            <p class="muted">Objective: see regression as a line that balances prediction error across many points.</p>
+            <ul class="outline-list">
+              <li>Why this matters</li>
+              <li>Intuition first</li>
+              <li>Visual demo</li>
+              <li>Worked example</li>
+              <li>MSE</li>
+              <li>ML connection</li>
+              <li>Mistakes</li>
+            </ul>
+          </aside>
+
+          <div class="lesson-main">
+            <section class="lesson-header lesson-card">
+              <div class="chip-row"><span class="chip is-module-2">Regression</span><span class="chip">12 min</span><span class="chip">Core model</span></div>
+              <h1>A regression line is trying to stay close to many points at once.</h1>
+              <p>Linear regression is not trying to pass through every point perfectly. It is trying to choose a line that makes the overall prediction error as small as possible.</p>
+              <div class="note">Math comfort note: think of the line as a summary of a trend in noisy data.</div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Why this matters</div>
+              <h3>Regression is the simplest supervised model for numeric outcomes.</h3>
+              <p>It introduces key ML ideas: inputs, targets, predictions, residuals, loss, and training. Once these feel clear here, more complex models become easier to understand.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Intuition first</div>
+              <h3>Imagine drawing one line through a noisy cloud of points.</h3>
+              <p>If the line is too steep or too flat, many points sit far away from it. A better line stays closer to the cloud overall.</p>
+              <div class="success-box">Analogy: the line is like a backpack strap trying to sit comfortably across a pile of objects. It cannot touch all of them, but it can settle into the best overall position.</div>
+            </section>
+
+            <section class="lesson-section demo-card" data-demo="best-fit">
+              <div class="small-label">Visual demo</div>
+              <h3>Move the line and watch the residuals and MSE change.</h3>
+              <div class="demo-grid">
+                <div class="demo-stage"></div>
+                <div class="demo-controls">
+                  <div class="control-group">
+                    <label for="slope">Slope</label>
+                    <input id="slope" data-slope type="range" min="0.5" max="1.8" step="0.1" value="1.0" />
+                    <p class="reading">Current slope: <strong data-slope-value>1.0</strong></p>
+                  </div>
+                  <div class="control-group">
+                    <label for="intercept">Intercept</label>
+                    <input id="intercept" data-intercept type="range" min="0.2" max="2.2" step="0.1" value="1.2" />
+                    <p class="reading">Current intercept: <strong data-intercept-value>1.2</strong></p>
+                    <p class="reading">Mean squared error: <strong data-mse>0</strong></p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Worked example</div>
+              <h3>Example: predicting apartment rent</h3>
+              <p>Suppose your feature is apartment size and your target is monthly rent. Larger apartments tend to cost more, but neighborhoods and amenities add noise. A regression line captures the overall size-to-rent relationship.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Core concept</div>
+              <h3>Residuals and error</h3>
+              <p>A residual is actual minus predicted. If many residuals are large, the line is not matching the data well. Mean Squared Error squares those residuals so large misses count more.</p>
+              <div class="formula-box">MSE = average of (actual − predicted)²</div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">ML connection</div>
+              <h3>Where regression appears in practice</h3>
+              <ul class="recap-list">
+                <li>Pricing prediction for rentals or homes</li>
+                <li>Delivery time or call duration estimation</li>
+                <li>Baseline forecasting for sales or demand</li>
+              </ul>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Common mistakes</div>
+              <div class="mistake-box">A good line does not prove causation. It only models association in the observed data.</div>
+              <div class="mistake-box">A small error on training data does not guarantee good performance on new data.</div>
+            </section>
+
+            <section class="lesson-section quiz-card" data-quiz data-answer="c">
+              <div class="small-label">Quick check</div>
+              <h3>What is the job of the best-fit line?</h3>
+              <div class="quiz-options">
+                <button data-choice="a" data-feedback="Not quite. In noisy data, one line cannot pass through every point.">Pass through every point exactly.</button>
+                <button data-choice="b" data-feedback="That would make interpretation unstable.">Maximize the slope so predictions rise quickly.</button>
+                <button data-choice="c" data-feedback="Exactly. It aims to minimize overall prediction error across the dataset.">Minimize the overall residual error across points.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Mini exercises</div>
+              <ul class="recap-list">
+                <li>Explain residuals in one sentence.</li>
+                <li>Describe one dataset where a straight line might be too simple.</li>
+                <li>Use the demo and try to find a lower MSE than the default line.</li>
+              </ul>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Next lesson</div>
+              <h3>Next: slope and intercept interpretation</h3>
+              <p>Once the line feels intuitive, the next step is learning what its parameters mean in plain language.</p>
+              <a class="button-secondary" href="/modules/module-2-linear-regression/">Back to Module 2</a>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="footer"><div class="container footer-grid"><div class="footer-card panel"><h3>Recap</h3><p class="muted">Regression is a controlled compromise: not perfect on each point, but good overall on the trend.</p></div><div class="footer-card panel"><div class="footer-links"><a href="/modules/module-2-linear-regression/">Module 2 hub</a><a href="/projects/">Projects</a></div></div></div></footer>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/demos.js" defer></script>
+  </body>
+</html>

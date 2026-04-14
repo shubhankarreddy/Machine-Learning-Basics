@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confidence Intervals | Machine Learning Basics</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">ML</span><span class="brand-copy"><strong>Machine Learning Basics</strong><span>Visual. Intuitive. Practical.</span></span></a><nav class="nav-links" aria-label="Main"><a href="/" data-nav>Home</a><a href="/start/" data-nav>Start Here</a><a href="/modules/" data-nav>Modules</a><a href="/visual-map/" data-nav>Visual Map</a><a href="/practice/" data-nav>Practice</a><a href="/glossary/" data-nav>Glossary</a><a href="/projects/" data-nav>Projects</a></nav></div></header>
+      <main class="section">
+        <div class="container lesson-layout">
+          <aside class="lesson-sidebar panel">
+            <span class="meta-pill accent-module-1">Module 1</span>
+            <h3>Confidence Intervals</h3>
+            <p class="muted">Objective: understand interval estimates as ranges that reflect sample uncertainty.</p>
+            <ul class="outline-list">
+              <li>Why this matters</li>
+              <li>Intuition first</li>
+              <li>Visual demo</li>
+              <li>Worked example</li>
+              <li>Core concept</li>
+              <li>ML connection</li>
+              <li>Mistakes</li>
+              <li>Quick check</li>
+            </ul>
+          </aside>
+
+          <div class="lesson-main">
+            <section class="lesson-header lesson-card">
+              <div class="chip-row"><span class="chip is-module-1">Uncertainty</span><span class="chip">10 min</span><span class="chip">Beginner</span></div>
+              <h1>Confidence intervals help you see how noisy a sample-based estimate might be.</h1>
+              <p>When you measure only a sample, the number you get wiggles from sample to sample. A confidence interval is a practical way to show that wiggle room.</p>
+              <div class="note">Math comfort note: you do not need to derive any formula here. The big idea is that larger samples usually create narrower intervals.</div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Why this matters</div>
+              <h3>ML teams use uncertainty ranges when interpreting experiments and model performance.</h3>
+              <p>If a new ranking model improves click-through rate by a tiny amount, teams want to know whether that improvement looks stable or whether it could easily be sample noise.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Intuition first</div>
+              <h3>Imagine asking 30 people and then asking a different 30 people.</h3>
+              <p>You rarely get exactly the same average twice. Confidence intervals turn that sampling wobble into a visible range around the estimate.</p>
+              <div class="success-box">Simple analogy: each sample is like taking a quick blurry photo of the population. More people in the photo means less blur.</div>
+            </section>
+
+            <section class="lesson-section demo-card" data-demo="confidence">
+              <div class="small-label">Visual demo</div>
+              <h3>Drag the sample-size slider and watch the intervals tighten.</h3>
+              <div class="demo-grid">
+                <div class="demo-stage" aria-live="polite"></div>
+                <div class="demo-controls">
+                  <div class="control-group">
+                    <label for="sample-size">Sample size</label>
+                    <input id="sample-size" type="range" min="20" max="200" step="10" value="50" />
+                    <p class="reading">Current sample size: <strong data-sample-size>50</strong></p>
+                    <p class="reading">Approximate interval half-width: <strong data-interval-width>0</strong></p>
+                  </div>
+                  <div class="control-group">
+                    <p class="reading">Each horizontal line is one sample’s interval. Green intervals contain the true average. Red intervals miss it.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Worked example</div>
+              <h3>Example: average app session length</h3>
+              <p>You sample 60 users and get an average session length of 11.8 minutes. Instead of reporting only 11.8, you report a 95% confidence interval such as 10.9 to 12.7 minutes.</p>
+              <p>This tells the team: “our sample estimate is 11.8, but the population average could plausibly be somewhat lower or higher.”</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Core concept</div>
+              <h3>What the interval means</h3>
+              <p>On the long run, if you repeated the sample-and-interval process many times, about 95% of those intervals would contain the true population value.</p>
+              <div class="formula-box">estimate ± margin of error</div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">ML connection</div>
+              <h3>Where this appears in machine learning</h3>
+              <p>Confidence intervals appear when you evaluate model uplift, compare model metrics across samples, or summarize experiment outcomes in product analytics.</p>
+              <table class="mini-table">
+                <thead><tr><th>Workflow</th><th>What the interval helps with</th></tr></thead>
+                <tbody>
+                  <tr><td>A/B test</td><td>Shows uncertainty around conversion uplift</td></tr>
+                  <tr><td>Offline model evaluation</td><td>Shows how much a metric may vary across samples</td></tr>
+                  <tr><td>Business reporting</td><td>Prevents overconfidence in point estimates</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Common mistakes</div>
+              <div class="mistake-box">
+                “There is a 95% chance this one interval contains the truth” is not the right interpretation.
+                The 95% language applies to the interval-building process across repeated samples.
+              </div>
+              <div class="mistake-box">
+                Narrow intervals do not mean the effect is important. They only mean the estimate is more precise.
+              </div>
+            </section>
+
+            <section class="lesson-section quiz-card" data-quiz data-answer="b">
+              <div class="small-label">Quick check</div>
+              <h3>What usually happens when sample size increases?</h3>
+              <div class="quiz-options">
+                <button data-choice="a" data-feedback="Not quite. Bigger samples usually reduce standard error, not increase it.">The interval usually gets wider because there is more data.</button>
+                <button data-choice="b" data-feedback="Exactly. Larger samples usually make the estimate more stable, so the interval gets narrower.">The interval usually gets narrower because the estimate becomes more stable.</button>
+                <button data-choice="c" data-feedback="Confidence level and sample size are different things.">The interval stays the same because confidence level does not change.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Mini exercises</div>
+              <ul class="recap-list">
+                <li>Explain confidence intervals to a non-technical teammate using the blurry-photo analogy.</li>
+                <li>Describe one reason a business team should care about interval width, not just the point estimate.</li>
+                <li>Predict what happens if you reduce the sample size from 200 to 20.</li>
+              </ul>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Next lesson</div>
+              <h3>Next: null vs alternative hypotheses</h3>
+              <p>Once you can picture uncertainty around an estimate, the next step is understanding what claim you are testing against.</p>
+              <a class="button-secondary" href="/modules/module-1-inference/">Back to Module 1</a>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="footer"><div class="container footer-grid"><div class="footer-card panel"><h3>Recap</h3><p class="muted">Confidence intervals are not magic certainty bars. They are a disciplined way to show how sample estimates vary.</p></div><div class="footer-card panel"><div class="footer-links"><a href="/modules/module-1-inference/">Module 1 hub</a><a href="/practice/">Practice Hub</a></div></div></div></footer>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/demos.js" defer></script>
+  </body>
+</html>

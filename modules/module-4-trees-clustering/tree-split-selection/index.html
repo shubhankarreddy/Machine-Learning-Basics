@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tree Split Selection | Machine Learning Basics</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">ML</span><span class="brand-copy"><strong>Machine Learning Basics</strong><span>Visual. Intuitive. Practical.</span></span></a><nav class="nav-links" aria-label="Main"><a href="/" data-nav>Home</a><a href="/start/" data-nav>Start Here</a><a href="/modules/" data-nav>Modules</a><a href="/visual-map/" data-nav>Visual Map</a><a href="/practice/" data-nav>Practice</a><a href="/glossary/" data-nav>Glossary</a><a href="/projects/" data-nav>Projects</a></nav></div></header>
+      <main class="section">
+        <div class="container lesson-layout">
+          <aside class="lesson-sidebar panel">
+            <span class="meta-pill accent-module-4">Module 4</span>
+            <h3>Tree Split Selection</h3>
+            <p class="muted">Objective: understand how a tree chooses the next question.</p>
+            <ul class="outline-list">
+              <li>Why this matters</li>
+              <li>Intuition</li>
+              <li>Visual demo</li>
+              <li>Worked example</li>
+              <li>Purity idea</li>
+              <li>Mistakes</li>
+            </ul>
+          </aside>
+
+          <div class="lesson-main">
+            <section class="lesson-header lesson-card">
+              <div class="chip-row"><span class="chip is-module-4">Decision Trees</span><span class="chip">10 min</span><span class="chip">Interpretability</span></div>
+              <h1>A decision tree looks for the question that makes the groups cleaner.</h1>
+              <p>Trees split the data one question at a time. A good split makes the left and right groups more pure, meaning each side becomes easier to label.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Intuition first</div>
+              <h3>Ask the most useful question first.</h3>
+              <p>If you were sorting loan applications by hand, you would start with the question that separates approvals and denials most clearly.</p>
+            </section>
+
+            <section class="lesson-section demo-card" data-demo="tree">
+              <div class="small-label">Visual demo</div>
+              <h3>Choose a feature and compare how much purity improves.</h3>
+              <div class="demo-grid">
+                <div class="demo-stage"></div>
+                <div class="demo-controls">
+                  <div class="control-group">
+                    <label>Candidate first split</label>
+                    <div class="quiz-options">
+                      <button class="step-button" data-feature="income">Income</button>
+                      <button class="step-button" data-feature="debt">Debt ratio</button>
+                      <button class="step-button" data-feature="tenure">Customer tenure</button>
+                    </div>
+                  </div>
+                  <div class="control-group">
+                    <p class="reading">Impurity drop: <strong data-impurity-drop>0</strong></p>
+                    <p class="reading" data-tree-explanation></p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Worked example</div>
+              <h3>Example: approve or deny a loan</h3>
+              <p>Suppose a toy dataset includes income, debt ratio, and tenure. If splitting on income quickly separates most approvals from denials, the tree will often choose it first.</p>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Core concept</div>
+              <h3>Purity is the key</h3>
+              <p>Entropy and Gini are formal ways to measure how mixed a group is. Beginners do not need to memorize the formulas yet. The important idea is simple: the model prefers splits that make each side less mixed.</p>
+              <div class="formula-box">better split = less mixed groups after the split</div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">ML connection</div>
+              <h3>Where trees shine</h3>
+              <ul class="recap-list">
+                <li>Operational workflows that need explainable rules</li>
+                <li>Support ticket routing or approval logic</li>
+                <li>Feature interaction discovery without heavy preprocessing</li>
+              </ul>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Common mistakes</div>
+              <div class="mistake-box">An early split being important does not automatically mean the feature is causal.</div>
+              <div class="mistake-box">A deep tree can memorize training data. More splitting is not always better.</div>
+            </section>
+
+            <section class="lesson-section quiz-card" data-quiz data-answer="b">
+              <div class="small-label">Quick check</div>
+              <h3>What makes a split attractive to a decision tree?</h3>
+              <div class="quiz-options">
+                <button data-choice="a" data-feedback="Trees care about label separation more than about large raw values.">It makes one side have very large feature values.</button>
+                <button data-choice="b" data-feedback="Exactly. Good splits create groups that are easier to label consistently.">It creates purer groups with less label mixing.</button>
+                <button data-choice="c" data-feedback="Trees can keep splitting if it helps purity, so equal sizes are not the goal.">It creates two groups with exactly the same number of rows.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </section>
+
+            <section class="lesson-section">
+              <div class="small-label">Next lesson</div>
+              <h3>Next: K-means intuition</h3>
+              <p>After rule-based supervised splitting, compare that to unsupervised grouping with no labels at all.</p>
+              <a class="button-secondary" href="/modules/module-4-trees-clustering/k-means-intuition/">Go to K-means</a>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="footer"><div class="container footer-grid"><div class="footer-card panel"><h3>Recap</h3><p class="muted">Trees ask questions that reduce label mixing. That is the heart of split selection.</p></div><div class="footer-card panel"><div class="footer-links"><a href="/modules/module-4-trees-clustering/">Module 4 hub</a><a href="/practice/">Practice</a></div></div></div></footer>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/demos.js" defer></script>
+  </body>
+</html>
